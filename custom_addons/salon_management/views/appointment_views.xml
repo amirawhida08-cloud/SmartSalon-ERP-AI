@@ -1,0 +1,112 @@
+
+<odoo>
+
+    <!-- Appointment List -->
+    <record id="view_salon_appointment_list" model="ir.ui.view">
+        <field name="name">salon.appointment.list</field>
+        <field name="model">salon.appointment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="service_id"/>
+                <field name="service_price"/>
+                <field name="amount_paid"/>
+                <field name="remaining_amount"/>
+                <field name="payment_status"/>
+                <field name="salon_employee_id"/>
+                <field name="date_start"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Appointment Form -->
+    <record id="view_salon_appointment_form" model="ir.ui.view">
+        <field name="name">salon.appointment.form</field>
+        <field name="model">salon.appointment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Appointment Information">
+                            <field name="name"/>
+                            <field name="client_id"/>
+                            <field name="salon_employee_id"/>
+                            <field name="service_id"/>
+                            <field name="service_price"/>
+                        </group>
+
+                        <group string="Schedule">
+                            <field name="date_start"/>
+                            <field name="duration"/>
+                            <field name="date_end" readonly="1"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+
+                    <group string="Payment Summary">
+                        <field name="currency_id" invisible="1"/>
+                        <field name="amount_paid" readonly="1"/>
+                        <field name="remaining_amount" readonly="1"/>
+                        <field name="payment_status" readonly="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Paiements">
+                            <field name="payment_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="payment_date"/>
+                                    <field name="amount"/>
+                                    <field name="currency_id"
+                                           column_invisible="True"/>
+                                    <field name="payment_method"/>
+                                    <field name="reference"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Calendar View -->
+    <record id="view_salon_appointment_calendar" model="ir.ui.view">
+        <field name="name">salon.appointment.calendar</field>
+        <field name="model">salon.appointment</field>
+        <field name="arch" type="xml">
+            <calendar string="Rendez-vous"
+                      date_start="date_start"
+                      date_stop="date_end"
+                      color="state"
+                      mode="month">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="service_id"/>
+                <field name="salon_employee_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_salon_appointments" model="ir.actions.act_window">
+        <field name="name">Rendez-vous</field>
+        <field name="res_model">salon.appointment</field>
+        <field name="view_mode">list,calendar,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_salon_appointments"
+              name="Rendez-vous"
+              parent="menu_salon_root"
+              action="action_salon_appointments"
+              sequence="2"/>
+
+</odoo>

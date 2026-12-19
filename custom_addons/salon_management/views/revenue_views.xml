@@ -1,0 +1,31 @@
+
+<odoo>
+
+    <!-- Monthly Revenue Graph -->
+    <record id="view_salon_revenue_graph" model="ir.ui.view">
+        <field name="name">salon.payment.revenue.graph</field>
+        <field name="model">salon.payment</field>
+        <field name="arch" type="xml">
+            <graph string="Revenus par mois" type="bar">
+                <field name="payment_date" interval="month" type="row"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Monthly Revenue Action -->
+    <record id="action_salon_revenue_graph" model="ir.actions.act_window">
+        <field name="name">Revenus par mois</field>
+        <field name="res_model">salon.payment</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_salon_revenue_graph"/>
+    </record>
+
+    <!-- Monthly Revenue Menu -->
+    <menuitem id="menu_salon_revenue"
+              name="Revenus par mois"
+              parent="menu_salon_root"
+              action="action_salon_revenue_graph"
+              sequence="6"/>
+
+</odoo>

@@ -1,0 +1,10 @@
+# Environment and secrets
+.env
+config/odoo.conf
+
+# Python
+__pycache__/
+*.pyc
+
+# Backups
+*backup*.py

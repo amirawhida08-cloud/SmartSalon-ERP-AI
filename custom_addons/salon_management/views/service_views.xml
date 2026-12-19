@@ -1,0 +1,58 @@
+<odoo>
+
+    <!-- Services List -->
+    <record id="view_salon_service_list" model="ir.ui.view">
+        <field name="name">salon.service.list</field>
+        <field name="model">salon.service</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="price"/>
+                <field name="currency_id"/>
+                <field name="duration"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Services Form -->
+    <record id="view_salon_service_form" model="ir.ui.view">
+        <field name="name">salon.service.form</field>
+        <field name="model">salon.service</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Service Information">
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="description"/>
+                        </group>
+                        <group string="Pricing">
+                            <field name="price"/>
+                            <field name="currency_id"/>
+                            <field name="duration"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Services Action -->
+    <record id="action_salon_services" model="ir.actions.act_window">
+        <field name="name">Services &amp; Tarifs</field>
+        <field name="res_model">salon.service</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Services Menu -->
+    <menuitem id="menu_salon_services"
+              name="Services &amp; Tarifs"
+              parent="menu_salon_root"
+              action="action_salon_services"
+              sequence="4"/>
+
+</odoo>
