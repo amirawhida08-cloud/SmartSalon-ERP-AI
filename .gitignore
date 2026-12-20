@@ -8,3 +8,5 @@ __pycache__/
 
 # Backups
 *backup*.py
+.env
+config/odoo.conf
