@@ -1,7 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_salon_client_user,salon.client user,model_salon_client,base.group_user,1,1,1,1
-access_salon_appointment_user,salon.appointment user,model_salon_appointment,base.group_user,1,1,1,1
 access_salon_employee_user,salon.employee user,model_salon_employee,base.group_user,1,1,1,1
 access_salon_service_user,salon.service user,model_salon_service,base.group_user,1,1,1,1
-access_salon_payment_user,salon.payment user,model_salon_payment,base.group_user,1,1,1,1
-access_salon_dashboard_user,salon.dashboard user,model_salon_dashboard,base.group_user,1,1,1,0
+access_salon_resource_user,salon.resource user,model_salon_resource,base.group_user,1,1,1,1
+access_salon_appointment_user,salon.appointment user,model_salon_appointment,base.group_user,1,1,1,1
