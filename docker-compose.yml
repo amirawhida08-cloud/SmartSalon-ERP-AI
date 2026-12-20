@@ -31,7 +31,7 @@ services:
       PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - odoo_data:/var/lib/odoo
-      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./config/odoo.conf:/etc/odoo/odoo.conf
       - ./custom_addons:/mnt/extra-addons
 
   n8n:
