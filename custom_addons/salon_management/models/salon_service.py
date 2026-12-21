@@ -25,6 +25,18 @@ class SalonService(models.Model):
     )
 
     active = fields.Boolean(default=True)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("name"):
+                vals["name"] = vals["name"].strip()
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if "name" in vals and vals["name"]:
+            vals["name"] = vals["name"].strip()
+        return super().write(vals)
+
 
     appointment_ids = fields.One2many(
         "salon.appointment", "service_id"
