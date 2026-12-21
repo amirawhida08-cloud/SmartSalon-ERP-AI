@@ -16,7 +16,9 @@ class SalonEmployee(models.Model):
     appointment_ids = fields.One2many(
         "salon.appointment", "employee_id", string="Appointments"
     )
-    appointment_count = fields.Integer(
+  appointment_count = fields.Integer(
+    compute="_compute_appointment_count", string="Appointment Count"
+)
         compute="_compute_appointment_count", string="Appointments"
     )
 
