@@ -10,3 +10,10 @@ __pycache__/
 *backup*.py
 .env
 config/odoo.conf
+# Test artifacts
+test-results.txt
+tom_addonssalon_managementteststest_salon_appointment.py
+
+# Test artifacts
+test-results.txt
+tom_addonssalon_managementteststest_salon_appointment.py
