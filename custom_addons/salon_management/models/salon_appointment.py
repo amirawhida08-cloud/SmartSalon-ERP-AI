@@ -114,3 +114,12 @@ class SalonAppointment(models.Model):
 
     def action_complete(self):
         self.write({"state": "completed"})
+    @api.constrains("start_datetime")
+    def _check_start_datetime(self):
+        now = fields.Datetime.now()
+
+        for appointment in self:
+            if appointment.start_datetime and appointment.start_datetime < now:
+                raise ValidationError(
+                    _("Appointment date cannot be in the past.")
+                )
