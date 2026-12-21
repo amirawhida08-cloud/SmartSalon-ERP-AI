@@ -30,3 +30,6 @@ Le workflow n8n/API est à réaliser par le Membre 4.
 Le module utilise les utilisateurs internes Odoo (`base.group_user`) pour les droits CRUD.
 Les règles de sécurité fines par rôle (employé, manager, client portail) et l'intégration avec
 `res.partner` / `calendar.event` peuvent être ajoutées selon les décisions de l'équipe.
+
+## Tests
+The module includes six automated tests covering appointment references, end datetime calculation, employee and resource availability, cancelled appointments, and appointment state actions.
