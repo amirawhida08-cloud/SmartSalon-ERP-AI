@@ -1,5 +1,6 @@
 {
     "name": "Salon Management",
+    "author": "SmartSalon Team",
     "version": "19.0.1.0.0",
     "category": "Services/Beauty",
     "summary": "Manage salon employees, services, appointments and resources",
