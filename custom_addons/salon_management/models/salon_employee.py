@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class SalonEmployee(models.Model):
@@ -26,3 +26,15 @@ class SalonEmployee(models.Model):
     def _compute_appointment_count(self):
         for employee in self:
             employee.appointment_count = len(employee.appointment_ids)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("name"):
+                vals["name"] = vals["name"].strip()
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if "name" in vals and vals["name"]:
+            vals["name"] = vals["name"].strip()
+        return super().write(vals)
