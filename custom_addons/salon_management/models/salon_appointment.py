@@ -67,11 +67,27 @@ class SalonAppointment(models.Model):
         records._check_availability()
         return records
 
-    def write(self, vals):
-        result = super().write(vals)
-        self._check_availability()
-        return result
+def write(self, vals):
+    if "state" in vals:
+        allowed_transitions = {
+            "pending": ["confirmed", "cancelled"],
+            "confirmed": ["completed", "cancelled"],
+            "cancelled": [],
+            "completed": [],
+        }
 
+        for appointment in self:
+            new_state = vals["state"]
+            if new_state != appointment.state:
+                allowed = allowed_transitions.get(appointment.state, [])
+                if new_state not in allowed:
+                    raise ValidationError(
+                        _("Invalid appointment state transition.")
+                    )
+
+    result = super().write(vals)
+    self._check_availability()
+    return result
     @api.constrains("start_datetime", "service_id", "employee_id", "resource_ids", "state")
     def _check_availability(self):
         for appointment in self:
