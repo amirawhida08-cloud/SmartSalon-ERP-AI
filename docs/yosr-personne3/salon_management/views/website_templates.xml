@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="salon_page" name="SmartSalon">
+        <t t-call="website.layout">
+            <div id="wrap" style="background:#fff7fa">
+                <div class="text-center text-white py-5" style="background:linear-gradient(135deg,#d63384,#7b4397)">
+                    <h1 class="text-white">SmartSalon ✨</h1>
+                    <p class="lead mb-4">Votre beauté, à l’heure qui vous convient.</p>
+                    <a href="#reserver" class="btn btn-light btn-lg rounded-pill">Réserver</a>
+                </div>
+                <div class="container py-5">
+                    <div t-if="done" class="alert alert-success">Demande envoyée. Nous allons la confirmer.</div>
+                    <h2 class="text-center mb-4">Nos services</h2>
+                    <div class="row g-4">
+                        <div t-foreach="services" t-as="s" class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-4">
+                                <h4 t-out="s.name"/>
+                                <div class="fs-2 fw-bold" style="color:#d63384"><t t-out="int(s.price)"/> DT</div>
+                                <div class="text-muted">⏱ <t t-out="s.duration"/> min</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="reserver" class="card border-0 shadow rounded-4 p-4 mt-5 mx-auto" style="max-width:520px">
+                        <h3 class="text-center mb-3">Prendre rendez-vous 📅</h3>
+                        <form action="/salon/book" method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input name="name" class="form-control mb-3" placeholder="Votre nom" required="required"/>
+                            <input name="phone" class="form-control mb-3" placeholder="Téléphone"/>
+                            <select name="service_id" class="form-select mb-3" required="required">
+                                <option t-foreach="services" t-as="s" t-att-value="s.id" t-out="s.name"/>
+                            </select>
+                            <input type="datetime-local" name="start" class="form-control mb-3" required="required"/>
+                            <button type="submit" class="btn w-100 text-white rounded-pill" style="background:#d63384">Réserver</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <record id="menu_website_salon" model="website.menu">
+        <field name="name">Salon</field>
+        <field name="url">/salon</field>
+        <field name="parent_id" ref="website.main_menu"/>
+    </record>
+</odoo>
