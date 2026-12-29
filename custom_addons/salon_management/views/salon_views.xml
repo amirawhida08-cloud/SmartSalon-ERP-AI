@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main application menu -->
+    <menuitem id="menu_salon_root" name="SmartSalon" sequence="10" groups="base.group_user"/>
+
+    <!-- Appointments -->
+    <record id="view_salon_appointment_list" model="ir.ui.view">
+        <field name="name">salon.appointment.list</field>
+        <field name="model">salon.appointment</field>
+        <field name="arch" type="xml">
+            <list string="Appointments" default_order="start_datetime desc"
+                  decoration-muted="state == 'cancelled'"
+                  decoration-success="state == 'completed'">
+                <field name="name"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime" optional="show"/>
+                <field name="customer_name"/>
+                <field name="customer_phone" optional="show"/>
+                <field name="service_id"/>
+                <field name="employee_id"/>
+                <field name="price"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_salon_appointment_form" model="ir.ui.view">
+        <field name="name">salon.appointment.form</field>
+        <field name="model">salon.appointment</field>
+        <field name="arch" type="xml">
+            <form string="Appointment">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="oe_highlight" invisible="state != 'pending'"/>
+                    <button name="action_complete" type="object" string="Mark Done"
+                            class="oe_highlight" invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('pending', 'confirmed')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,confirmed,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Customer">
+                            <field name="customer_name"/>
+                            <field name="customer_phone"/>
+                            <field name="customer_email"/>
+                        </group>
+                        <group string="Booking">
+                            <field name="service_id"/>
+                            <field name="employee_id"/>
+                            <field name="resource_ids" widget="many2many_tags"/>
+                            <field name="start_datetime"/>
+                            <field name="end_datetime" readonly="1"/>
+                            <field name="duration" readonly="1"/>
+                            <field name="price" readonly="1"/>
+                        </group>
+                    </group>
+                    <group><field name="notes"/></group>
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_salon_appointment_search" model="ir.ui.view">
+        <field name="name">salon.appointment.search</field>
+        <field name="model">salon.appointment</field>
+        <field name="arch" type="xml">
+            <search string="Search Appointments">
+                <field name="name"/><field name="customer_name"/>
+                <field name="employee_id"/><field name="service_id"/>
+                <filter name="pending" string="Pending" domain="[('state','=','pending')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state','=','confirmed')]"/>
+                <filter name="completed" string="Completed" domain="[('state','=','completed')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('state','=','cancelled')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_employee" string="Employee" context="{'group_by':'employee_id'}"/>
+                    <filter name="group_service" string="Service" context="{'group_by':'service_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_salon_appointments" model="ir.actions.act_window">
+        <field name="name">Appointments</field><field name="res_model">salon.appointment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_salon_appointment_search"/>
+    </record>
+    <menuitem id="menu_salon_appointments" name="Appointments"
+              parent="menu_salon_root" action="action_salon_appointments" sequence="10"/>
+
+    <!-- Employees -->
+    <record id="view_salon_employee_list" model="ir.ui.view">
+        <field name="name">salon.employee.list</field><field name="model">salon.employee</field>
+        <field name="arch" type="xml"><list string="Employees">
+            <field name="name"/><field name="job_title"/><field name="phone"/>
+            <field name="email"/><field name="active"/>
+        </list></field>
+    </record>
+    <record id="view_salon_employee_form" model="ir.ui.view">
+        <field name="name">salon.employee.form</field><field name="model">salon.employee</field>
+        <field name="arch" type="xml"><form string="Employee"><sheet>
+            <group><group><field name="name"/><field name="job_title"/><field name="active"/></group>
+            <group><field name="phone"/><field name="email"/></group></group>
+            <notebook><page string="Appointments"><field name="appointment_ids" readonly="1"/></page>
+            <page string="Notes"><field name="notes"/></page></notebook>
+        </sheet><chatter/></form></field>
+    </record>
+    <record id="action_salon_employees" model="ir.actions.act_window">
+        <field name="name">Employees</field><field name="res_model">salon.employee</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_salon_employees" name="Employees" parent="menu_salon_root"
+              action="action_salon_employees" sequence="20"/>
+
+    <!-- Services -->
+    <record id="view_salon_service_list" model="ir.ui.view">
+        <field name="name">salon.service.list</field><field name="model">salon.service</field>
+        <field name="arch" type="xml"><list string="Services">
+            <field name="name"/><field name="duration"/><field name="price"/><field name="active"/>
+        </list></field>
+    </record>
+    <record id="view_salon_service_form" model="ir.ui.view">
+        <field name="name">salon.service.form</field><field name="model">salon.service</field>
+        <field name="arch" type="xml"><form string="Service"><sheet>
+            <group><field name="name"/><field name="active"/><field name="duration"/>
+            <field name="price"/><field name="description"/></group>
+            <group string="Appointments"><field name="appointment_ids" readonly="1"/></group>
+        </sheet><chatter/></form></field>
+    </record>
+    <record id="action_salon_services" model="ir.actions.act_window">
+        <field name="name">Services</field><field name="res_model">salon.service</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_salon_services" name="Services" parent="menu_salon_root"
+              action="action_salon_services" sequence="30"/>
+
+    <!-- Rooms and equipment -->
+    <record id="view_salon_resource_list" model="ir.ui.view">
+        <field name="name">salon.resource.list</field><field name="model">salon.resource</field>
+        <field name="arch" type="xml"><list string="Resources">
+            <field name="name"/><field name="resource_type"/><field name="capacity"/><field name="active"/>
+        </list></field>
+    </record>
+    <record id="view_salon_resource_form" model="ir.ui.view">
+        <field name="name">salon.resource.form</field><field name="model">salon.resource</field>
+        <field name="arch" type="xml"><form string="Resource"><sheet>
+            <group><field name="name"/><field name="resource_type"/><field name="capacity"/>
+            <field name="active"/><field name="description"/></group>
+            <group string="Appointments"><field name="appointment_ids" readonly="1"/></group>
+        </sheet><chatter/></form></field>
+    </record>
+    <record id="action_salon_resources" model="ir.actions.act_window">
+        <field name="name">Rooms &amp; Equipment</field><field name="res_model">salon.resource</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_salon_resources" name="Rooms &amp; Equipment" parent="menu_salon_root"
+              action="action_salon_resources" sequence="40"/>
+</odoo>
