@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_salon_service,salon.service,model_salon_service,base.group_user,1,1,1,1
+access_salon_employee,salon.employee,model_salon_employee,base.group_user,1,1,1,1
+access_salon_resource,salon.resource,model_salon_resource,base.group_user,1,1,1,1
+access_salon_appointment,salon.appointment,model_salon_appointment,base.group_user,1,1,1,1
